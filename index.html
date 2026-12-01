@@ -728,7 +728,7 @@ def lay_du_lieu_kho():
     ];
 
     function getActiveGasUrl() {
-      const stored = getActiveGasUrl();
+      const stored = (localStorage.getItem('qnc_gas_url') || '').trim();
       if (stored && stored.startsWith('https://script.google.com/')) return stored;
       if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.startsWith('https://script.google.com/')) return DEFAULT_GAS_URL.trim();
       return '';
