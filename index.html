@@ -110,7 +110,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-bold text-sm sm:text-base md:text-lg leading-tight tracking-tight">QUANGNGAI COMPUTER</h1>
+              <h1 class="font-bold text-sm sm:text-base md:text-lg leading-tight tracking-tight">QNC WAREHOUSE</h1>
               <span id="cloudStatusBadge" onclick="switchTab('sync')" class="cursor-pointer text-[10px] sm:text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-medium">
                 ⚪ Chưa nối Cloud
               </span>
@@ -428,8 +428,8 @@
               <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700">VietinBank</span>
             </div>
             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col items-center justify-center">
-              <img id="outboundLiveQrImg" src="https://img.vietqr.io/image/ICB-110002954797-compact2.png?amount=0&addInfo=THANH%20TOAN%20QNC&accountName=CONG%20TY%20TIN%20HOC%20QNC" alt="VietQR VietinBank QNC" class="w-48 h-48 object-contain rounded-lg bg-white p-1 shadow-xs" />
-              <div class="mt-2 text-xs font-bold text-slate-800" id="qrAccountNameDisplay">CONG TY TIN HOC QNC</div>
+              <img id="outboundLiveQrImg" src="https://img.vietqr.io/image/ICB-110002954797-compact2.png?amount=0&addInfo=THANH%20TOAN%20QNC&accountName=CONG%20TY%20TNHH%20MTV%20CONG%20NGHE%20QNC" alt="VietQR VietinBank QNC" class="w-48 h-48 object-contain rounded-lg bg-white p-1 shadow-xs" />
+              <div class="mt-2 text-xs font-bold text-slate-800" id="qrAccountNameDisplay">CONG TY TNHH MTV CONG NGHE QNC</div>
               <div class="text-xs font-mono font-semibold text-blue-700" id="qrAccountNoDisplay">STK: 110002954797 • VietinBank</div>
               <div class="text-sm font-bold text-emerald-700 mt-1" id="qrAmountDisplay">0 đ</div>
             </div>
@@ -611,7 +611,7 @@ def lay_du_lieu_kho():
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Tên chủ tài khoản (Không dấu)</label>
-              <input type="text" id="bankAccNameInput" value="CONG TY TIN HOC QNC" class="w-full px-3 py-2 border rounded-lg text-xs uppercase font-semibold" />
+              <input type="text" id="bankAccNameInput" value="CONG TY TNHH MTV CONG NGHE QNC" class="w-full px-3 py-2 border rounded-lg text-xs uppercase font-semibold" />
             </div>
           </div>
           <div>
@@ -699,7 +699,7 @@ def lay_du_lieu_kho():
         <img id="modalQrImg" src="" alt="VietQR" class="w-64 h-64 mx-auto object-contain rounded-lg bg-white p-1.5 shadow" />
       </div>
       <div class="space-y-1">
-        <div id="modalQrAccName" class="font-bold text-sm text-slate-900">CONG TY TIN HOC QNC</div>
+        <div id="modalQrAccName" class="font-bold text-sm text-slate-900">CONG TY TNHH MTV CONG NGHE QNC</div>
         <div id="modalQrBankInfo" class="text-xs font-mono font-semibold text-blue-700">VietinBank • STK: 110002954797</div>
         <div id="modalQrAmount" class="text-xl font-extrabold text-emerald-600 pt-1">0 đ</div>
         <div id="modalQrContent" class="text-xs text-slate-500 bg-slate-100 py-1 px-2 rounded font-mono">ND: THANH TOAN QNC</div>
@@ -716,10 +716,19 @@ def lay_du_lieu_kho():
 
   <script>
     const INITIAL_INVENTORY = [{"MaSP": "BKAV", "TenSP": "Phần mềm diệt virus BKAV Pro 1PC", "TonKho": 1, "GiaBan": 250000, "DonVi": "Thẻ", "GhiChu": ""}, {"MaSP": "CAMERA", "TenSP": "Camera Dahua IP xoay 360 độ 2MP ngoài trời", "TonKho": 2, "GiaBan": 25000000, "DonVi": "Cái", "GhiChu": "Kệ A1 - Bảo hành 24T"}, {"MaSP": "CAMERA", "TenSP": "Camera IP IMOU 4G IIPC-K7FP-3H0TE, 3MP, full color, quay 355°, đèn cảnh báo", "TonKho": 1, "GiaBan": 1350000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CAMERA", "TenSP": "Camera Imou", "TonKho": 1, "GiaBan": 1100000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CAMERA", "TenSP": "Camera quan sát IMOU IPC F52FP", "TonKho": 1, "GiaBan": 1200000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CAPHDMI3M", "TenSP": "Cáp HDMI 3m", "TonKho": 1, "GiaBan": 150000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CAPHDMI5M", "TenSP": "Cáp HDMI 5m", "TonKho": 1, "GiaBan": 200000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CAPMANG", "TenSP": "Dây cáp mạng Cat6 (Thùng 305m)", "TonKho": 1, "GiaBan": 11000, "DonVi": "Mét", "GhiChu": "Kho tầng 1"}, {"MaSP": "CAPMAYIN", "TenSP": "Cáp máy USB in 1,5m", "TonKho": 1, "GiaBan": 90000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CAPMAYIN", "TenSP": "Cáp máy USB in 3m", "TonKho": 1, "GiaBan": 150000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CASE", "TenSP": "Case XIGMATEK MYX AIR 3F", "TonKho": 1, "GiaBan": 750000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CASE", "TenSP": "Vỏ thùng máy tính VSP 2896", "TonKho": 1, "GiaBan": 250000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CHUOTCODAY", "TenSP": "Chuột có dây Logitech B100", "TonKho": 1, "GiaBan": 130000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CHUOTKODAY", "TenSP": "Chuột không dây Logitech B175", "TonKho": 1, "GiaBan": 220000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CHUOTKODAY", "TenSP": "Chuột Không Dây DAREU LM135G", "TonKho": 1, "GiaBan": 200000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CPU", "TenSP": "CPU INTEL CORE I5 14600KF", "TonKho": 1, "GiaBan": 5650000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CPU", "TenSP": "CPU i3 14100 tray new", "TonKho": 1, "GiaBan": 3300000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "CUMDRUM", "TenSP": "Cụm drum", "TonKho": 1, "GiaBan": 550000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "DRUMMAYIN", "TenSP": "Thay drum", "TonKho": 1, "GiaBan": 180000, "DonVi": "Thanh", "GhiChu": ""}, {"MaSP": "FAN", "TenSP": "FAN CPU Gen 12 Socket 1700", "TonKho": 1, "GiaBan": 230000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "GATMAYIN", "TenSP": "Thay gat", "TonKho": 1, "GiaBan": 150000, "DonVi": "Thanh", "GhiChu": ""}, {"MaSP": "GIAYIN", "TenSP": "giấy in nhiệt K57 x 38 ( thùng 100 cuộn)", "TonKho": 1, "GiaBan": 450000, "DonVi": "Thùng", "GhiChu": ""}, {"MaSP": "HOPMUCCOQUAN", "TenSP": "Hộp mực máy in bán cơ quan", "TonKho": 1, "GiaBan": 600000, "DonVi": "Hộp", "GhiChu": ""}, {"MaSP": "HOPMUCMAYIN2", "TenSP": "Hộp mực máy in bán khách lẻ", "TonKho": 1, "GiaBan": 400000, "DonVi": "Hộp", "GhiChu": ""}, {"MaSP": "HUB", "TenSP": "Hub 5 cổng 100MB", "TonKho": 1, "GiaBan": 250000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "HUB", "TenSP": "Hub 5 cổng 1GB", "TonKho": 1, "GiaBan": 385000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "HUB", "TenSP": "Hub 8 cổng 100MB", "TonKho": 1, "GiaBan": 300000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "HUB", "TenSP": "Hub 8 cổng 1GB", "TonKho": 1, "GiaBan": 425000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "HUBUSSB", "TenSP": "Bộ chia 4 cổng USB 2.0 Ugreen 20277 màu đen", "TonKho": 1, "GiaBan": 220000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "IN2900", "TenSP": "Máy in Canon LBP 2900", "TonKho": 1, "GiaBan": 4200000, "DonVi": "Cái", "GhiChu": "Đang về hàng"}, {"MaSP": "LAPTOPCU", "TenSP": "Dell 7290 i5 8th/8/128/HD 12.5inch", "TonKho": 3, "GiaBan": 4200000, "DonVi": "Cái", "GhiChu": "Tặng kèm chuột, lót chuột, túi xách"}, {"MaSP": "LAPTOPCU", "TenSP": "Dell latitude 5320 i5/8/256 13.3inch", "TonKho": 2, "GiaBan": 5600000, "DonVi": "Cái", "GhiChu": "Tặng kèm chuột, lót chuột, túi xách"}, {"MaSP": "LOEPMAYIN", "TenSP": "Cụm Lô ép máy in", "TonKho": 1, "GiaBan": 280000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "LOSAYMAYIN", "TenSP": "Lô sấy máy in", "TonKho": 1, "GiaBan": 200000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "LOTCHUOT", "TenSP": "Lót chuột may viền (KT: 20*25)", "TonKho": 1, "GiaBan": 45000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "MAIN", "TenSP": "MAIN ASUS PRIME H610M K DDR4", "TonKho": 1, "GiaBan": 1740000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "MAIN", "TenSP": "Mainboard Asus B760M-A", "TonKho": 1, "GiaBan": 2850000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "MANHINH", "TenSP": "Màn hình LCD Dahua DHI-LM24-B221, 23.8 inch", "TonKho": 1, "GiaBan": 2200000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "MANHINH", "TenSP": "Màn hình LCD ASUS 25inch VG259Q5A FHD IPS 200Hz HDMI, DP", "TonKho": 1, "GiaBan": 2900000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "MANHINH", "TenSP": "Màn hình Dell E2225HM (21.5\" - FHD - 100Hz- 5ms (VGA-HDMI-DP)", "TonKho": 1, "GiaBan": 2450000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "MANHINH22IN", "TenSP": "Màn hình 22 in", "TonKho": 1, "GiaBan": 2000000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "PHIMLOGITECH", "TenSP": "Bàn phím Logitech K120", "TonKho": 1, "GiaBan": 250000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "PINLAPTOP", "TenSP": "Pin laptop Hp Pavilion HT03XL ZIN", "TonKho": 1, "GiaBan": 485000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "RAM", "TenSP": "DDR4 8GB", "TonKho": 1, "GiaBan": 1450000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "RAM", "TenSP": "Bộ nhớ RAM OCPC SUPPER CLOCK 8GB/3200MHz DDR4 (tản nhiệt)", "TonKho": 1, "GiaBan": 1650000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "SACMUC", "TenSP": "Sạc mực", "TonKho": 1, "GiaBan": 100000, "DonVi": "Bình", "GhiChu": ""}, {"MaSP": "SSD", "TenSP": "Ổ cứng 240 Lexar N100", "TonKho": 1, "GiaBan": 1750000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "SSD", "TenSP": "Ổ cứng SSD 512GB NVMe ADATA", "TonKho": 1, "GiaBan": 2500000, "DonVi": "Cái", "GhiChu": "Tủ kính 2 - Bảo hành 36T"}, {"MaSP": "SSD", "TenSP": "Ổ cứng SSD HIKSEMI (2.5inchSATA3) dung lượng 512GB P/N:HS-SSD-WAVE(S) 512G", "TonKho": 1, "GiaBan": 1900000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "SWITCH", "TenSP": "Switch MERCUSYS 6 cổng 10/100Mbps (4 cổng PoE+) MS106LP", "TonKho": 1, "GiaBan": 480000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "TRUCTU", "TenSP": "Trục từ máy in", "TonKho": 1, "GiaBan": 150000, "DonVi": "Cái", "GhiChu": ""}, {"MaSP": "WIFI", "TenSP": "Thiết bị thu phát wifi Ruijie RG-EW1200", "TonKho": 1, "GiaBan": 625000, "DonVi": "Cái", "GhiChu": ""}];
-    const GAS_SOURCE_TEXT = "function doGet(e) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sheetKho = ss.getSheetByName('KhoHang');\n  if (!sheetKho) {\n    sheetKho = ss.insertSheet('KhoHang');\n    sheetKho.appendRow(['MaSP', 'TenSP', 'TonKho', 'GiaBan', 'DonVi', 'GhiChu']);\n  }\n  var sheetLs = ss.getSheetByName('LichSu');\n  if (!sheetLs) {\n    sheetLs = ss.insertSheet('LichSu');\n    sheetLs.appendRow(['MaPhieu', 'ThoiGian', 'Loai', 'HinhThuc', 'DoiTac', 'SDT', 'ChiTietJSON', 'TongTien', 'NguoiTao']);\n  }\n  var sheetUsers = ss.getSheetByName('Users');\n  if (!sheetUsers) {\n    sheetUsers = ss.insertSheet('Users');\n    sheetUsers.appendRow(['Username', 'Password', 'FullName', 'Role']);\n    sheetUsers.appendRow(['admin', 'qnc2026', 'Quản trị QNC', 'admin']);\n    sheetUsers.appendRow(['kho', '123456', 'Thủ kho QNC', 'kho']);\n    sheetUsers.appendRow(['kythuat', '123456', 'Kỹ thuật viên QNC', 'kythuat']);\n  }\n\n  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';\n  if (action === 'getKho') {\n    return jsonResponse({ status: 'ok', inventory: readInventory(sheetKho) });\n  }\n  \n  return jsonResponse({\n    status: 'ok',\n    inventory: readInventory(sheetKho),\n    transactions: readTransactions(sheetLs),\n    users: readUsers(sheetUsers)\n  });\n}\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    var payload = JSON.parse(e.postData.contents);\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheetKho = ss.getSheetByName('KhoHang') || ss.insertSheet('KhoHang');\n    var sheetLs = ss.getSheetByName('LichSu') || ss.insertSheet('LichSu');\n    var sheetUsers = ss.getSheetByName('Users') || ss.insertSheet('Users');\n\n    if (payload.action === 'syncUsers' && Array.isArray(payload.users)) {\n      sheetUsers.clearContents();\n      var uRows = [['Username', 'Password', 'FullName', 'Role']];\n      payload.users.forEach(function(u) {\n        uRows.push([\n          String(u.username || '').trim().toLowerCase(),\n          String(u.password || '').trim(),\n          String(u.fullName || '').trim(),\n          String(u.role || 'kythuat').trim()\n        ]);\n      });\n      sheetUsers.getRange(1, 1, uRows.length, 4).setValues(uRows);\n      return jsonResponse({ status: 'ok' });\n    }\n\n    if (payload.action === 'syncAll' && Array.isArray(payload.inventory)) {\n      sheetKho.clearContents();\n      var rows = [['MaSP', 'TenSP', 'TonKho', 'GiaBan', 'DonVi', 'GhiChu']];\n      payload.inventory.forEach(function(item) {\n        rows.push([\n          String(item.MaSP || '').trim().toUpperCase(),\n          String(item.TenSP || '').trim(),\n          Number(item.TonKho || 0),\n          Number(item.GiaBan || 0),\n          String(item.DonVi || 'Cái').trim(),\n          item.GhiChu ? String(item.GhiChu).trim() : ''\n        ]);\n      });\n      sheetKho.getRange(1, 1, rows.length, 6).setValues(rows);\n\n      if (payload.transaction) {\n        if (sheetLs.getLastRow() === 0) {\n          sheetLs.appendRow(['MaPhieu', 'ThoiGian', 'Loai', 'HinhThuc', 'DoiTac', 'SDT', 'ChiTietJSON', 'TongTien', 'NguoiTao']);\n        }\n        var t = payload.transaction;\n        sheetLs.insertRowAfter(1);\n        sheetLs.getRange(2, 1, 1, 9).setValues([[\n          t.id || '',\n          t.time || '',\n          t.type || '',\n          t.subType || '',\n          t.partner || '',\n          t.phone || '',\n          JSON.stringify(t.items || []),\n          Number(t.total || 0),\n          t.createdBy || ''\n        ]]);\n      }\n      return jsonResponse({ status: 'ok', updatedAt: new Date().toISOString() });\n    }\n    return jsonResponse({ status: 'error', message: 'Invalid action' });\n  } catch (err) {\n    return jsonResponse({ status: 'error', message: err.toString() });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction readInventory(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var list = [];\n  for (var i = 1; i < data.length; i++) {\n    if (!data[i][0] && !data[i][1]) continue;\n    list.push({\n      MaSP: String(data[i][0] || '').trim().toUpperCase(),\n      TenSP: String(data[i][1] || '').trim(),\n      TonKho: Number(data[i][2] || 0),\n      GiaBan: Number(data[i][3] || 0),\n      DonVi: String(data[i][4] || 'Cái').trim(),\n      GhiChu: String(data[i][5] || '').trim()\n    });\n  }\n  return list;\n}\n\nfunction readTransactions(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var list = [];\n  var limit = Math.min(data.length, 101);\n  for (var i = 1; i < limit; i++) {\n    if (!data[i][0]) continue;\n    var items = [];\n    try { items = JSON.parse(data[i][6] || '[]'); } catch (e) {}\n    list.push({\n      id: String(data[i][0]),\n      time: String(data[i][1]),\n      type: String(data[i][2]),\n      subType: String(data[i][3]),\n      partner: String(data[i][4]),\n      phone: String(data[i][5]),\n      items: items,\n      total: Number(data[i][7] || 0),\n      createdBy: String(data[i][8] || '')\n    });\n  }\n  return list;\n}\n\nfunction readUsers(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var list = [];\n  for (var i = 1; i < data.length; i++) {\n    if (!data[i][0]) continue;\n    list.push({\n      username: String(data[i][0]).trim().toLowerCase(),\n      password: String(data[i][1]).trim(),\n      fullName: String(data[i][2]).trim(),\n      role: String(data[i][3] || 'kythuat').trim()\n    });\n  }\n  return list;\n}\n\nfunction jsonResponse(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}";
+    const GAS_SOURCE_TEXT = "function doGet(e) {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sheetKho = ss.getSheetByName('KhoHang');\n  if (!sheetKho) {\n    sheetKho = ss.insertSheet('KhoHang');\n    sheetKho.appendRow(['MaSP', 'TenSP', 'TonKho', 'GiaBan', 'DonVi', 'GhiChu']);\n  }\n  var sheetLs = ss.getSheetByName('LichSu');\n  if (!sheetLs) {\n    sheetLs = ss.insertSheet('LichSu');\n    sheetLs.appendRow(['MaPhieu', 'ThoiGian', 'Loai', 'HinhThuc', 'DoiTac', 'SDT', 'ChiTietJSON', 'TongTien', 'NguoiTao']);\n  }\n  var sheetUsers = ss.getSheetByName('Users');\n  if (!sheetUsers) {\n    sheetUsers = ss.insertSheet('Users');\n    sheetUsers.appendRow(['Username', 'Password', 'FullName', 'Role']);\n    sheetUsers.appendRow(['admin', 'qnc2026', 'Quản trị QNC', 'admin']);\n    sheetUsers.appendRow(['kho', '123456', 'Thủ kho QNC', 'kho']);\n    sheetUsers.appendRow(['kythuat', '123456', 'Kỹ thuật viên QNC', 'kythuat']);\n  }\n  var sheetCfg = ss.getSheetByName('Config');\n  if (!sheetCfg) {\n    sheetCfg = ss.insertSheet('Config');\n    sheetCfg.appendRow(['Key', 'Value']);\n  }\n\n  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';\n  if (action === 'getKho') {\n    return jsonResponse({ status: 'ok', inventory: readInventory(sheetKho) });\n  }\n  \n  return jsonResponse({\n    status: 'ok',\n    inventory: readInventory(sheetKho),\n    transactions: readTransactions(sheetLs),\n    users: readUsers(sheetUsers),\n    config: readConfig(sheetCfg)\n  });\n}\n\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    var payload = JSON.parse(e.postData.contents);\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var sheetKho = ss.getSheetByName('KhoHang') || ss.insertSheet('KhoHang');\n    var sheetLs = ss.getSheetByName('LichSu') || ss.insertSheet('LichSu');\n    var sheetUsers = ss.getSheetByName('Users') || ss.insertSheet('Users');\n    var sheetCfg = ss.getSheetByName('Config') || ss.insertSheet('Config');\n\n    if (payload.action === 'syncConfig' && payload.config) {\n      sheetCfg.clearContents();\n      var cRows = [['Key', 'Value']];\n      Object.keys(payload.config).forEach(function(k) {\n        cRows.push([String(k), String(payload.config[k] || '')]);\n      });\n      sheetCfg.getRange(1, 1, cRows.length, 2).setValues(cRows);\n      return jsonResponse({ status: 'ok' });\n    }\n\n    if (payload.action === 'syncUsers' && Array.isArray(payload.users)) {\n      sheetUsers.clearContents();\n      var uRows = [['Username', 'Password', 'FullName', 'Role']];\n      payload.users.forEach(function(u) {\n        uRows.push([\n          String(u.username || '').trim().toLowerCase(),\n          String(u.password || '').trim(),\n          String(u.fullName || '').trim(),\n          String(u.role || 'kythuat').trim()\n        ]);\n      });\n      sheetUsers.getRange(1, 1, uRows.length, 4).setValues(uRows);\n      return jsonResponse({ status: 'ok' });\n    }\n\n    if (payload.action === 'syncAll' && Array.isArray(payload.inventory)) {\n      sheetKho.clearContents();\n      var rows = [['MaSP', 'TenSP', 'TonKho', 'GiaBan', 'DonVi', 'GhiChu']];\n      payload.inventory.forEach(function(item) {\n        rows.push([\n          String(item.MaSP || '').trim().toUpperCase(),\n          String(item.TenSP || '').trim(),\n          Number(item.TonKho || 0),\n          Number(item.GiaBan || 0),\n          String(item.DonVi || 'Cái').trim(),\n          item.GhiChu ? String(item.GhiChu).trim() : ''\n        ]);\n      });\n      sheetKho.getRange(1, 1, rows.length, 6).setValues(rows);\n\n      if (payload.transaction) {\n        if (sheetLs.getLastRow() === 0) {\n          sheetLs.appendRow(['MaPhieu', 'ThoiGian', 'Loai', 'HinhThuc', 'DoiTac', 'SDT', 'ChiTietJSON', 'TongTien', 'NguoiTao']);\n        }\n        var t = payload.transaction;\n        sheetLs.insertRowAfter(1);\n        sheetLs.getRange(2, 1, 1, 9).setValues([[\n          t.id || '',\n          t.time || '',\n          t.type || '',\n          t.subType || '',\n          t.partner || '',\n          t.phone || '',\n          JSON.stringify(t.items || []),\n          Number(t.total || 0),\n          t.createdBy || ''\n        ]]);\n      }\n      return jsonResponse({ status: 'ok', updatedAt: new Date().toISOString() });\n    }\n    return jsonResponse({ status: 'error', message: 'Invalid action' });\n  } catch (err) {\n    return jsonResponse({ status: 'error', message: err.toString() });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction readInventory(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var list = [];\n  for (var i = 1; i < data.length; i++) {\n    if (!data[i][0] && !data[i][1]) continue;\n    list.push({\n      MaSP: String(data[i][0] || '').trim().toUpperCase(),\n      TenSP: String(data[i][1] || '').trim(),\n      TonKho: Number(data[i][2] || 0),\n      GiaBan: Number(data[i][3] || 0),\n      DonVi: String(data[i][4] || 'Cái').trim(),\n      GhiChu: String(data[i][5] || '').trim()\n    });\n  }\n  return list;\n}\n\nfunction readTransactions(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var list = [];\n  var limit = Math.min(data.length, 101);\n  for (var i = 1; i < limit; i++) {\n    if (!data[i][0]) continue;\n    var items = [];\n    try { items = JSON.parse(data[i][6] || '[]'); } catch (e) {}\n    list.push({\n      id: String(data[i][0]),\n      time: String(data[i][1]),\n      type: String(data[i][2]),\n      subType: String(data[i][3]),\n      partner: String(data[i][4]),\n      phone: String(data[i][5]),\n      items: items,\n      total: Number(data[i][7] || 0),\n      createdBy: String(data[i][8] || '')\n    });\n  }\n  return list;\n}\n\nfunction readUsers(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var list = [];\n  for (var i = 1; i < data.length; i++) {\n    if (!data[i][0]) continue;\n    list.push({\n      username: String(data[i][0]).trim().toLowerCase(),\n      password: String(data[i][1]).trim(),\n      fullName: String(data[i][2]).trim(),\n      role: String(data[i][3] || 'kythuat').trim()\n    });\n  }\n  return list;\n}\n\nfunction readConfig(sheet) {\n  var data = sheet.getDataRange().getValues();\n  var cfg = {};\n  for (var i = 1; i < data.length; i++) {\n    if (!data[i][0]) continue;\n    cfg[String(data[i][0]).trim()] = String(data[i][1] || '').trim();\n  }\n  return cfg;\n}\n\nfunction jsonResponse(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}";
 
     // Dán link Google Apps Script Web App của QNC vào đây để cố định vĩnh viễn trên mọi thiết bị:
     const DEFAULT_GAS_URL = "";
+    // Cấu hình mặc định Ngân hàng & Telegram (tự động cập nhật khi bấm Tải Bản Gắn Sẵn Link):
+    const DEFAULT_APP_CONFIG = {
+      bankCode: "ICB",
+      accNo: "110002954797",
+      accName: "CONG TY TNHH MTV CONG NGHE QNC",
+      tgBotToken: "",
+      tgChatId: "",
+      tgAutoNotify: "false"
+    };
 
     const DEFAULT_USERS = [
       { username: 'admin', password: 'qnc2026', fullName: 'Quản trị QNC', role: 'admin' },
@@ -770,14 +779,7 @@ def lay_du_lieu_kho():
         localStorage.setItem('qnc_gas_url', savedGasUrl);
       }
       document.getElementById('gasWebAppUrl').value = savedGasUrl;
-      document.getElementById('tgBotToken').value = localStorage.getItem('qnc_tg_token') || '';
-      document.getElementById('tgChatId').value = localStorage.getItem('qnc_tg_chatid') || '';
-      document.getElementById('tgAutoNotify').checked = localStorage.getItem('qnc_tg_autonotify') === 'true';
-      const bCfg = getBankConfig();
-      if (document.getElementById('bankCodeInput')) document.getElementById('bankCodeInput').value = bCfg.bankCode;
-      if (document.getElementById('bankAccNoInput')) document.getElementById('bankAccNoInput').value = bCfg.accNo;
-      if (document.getElementById('bankAccNameInput')) document.getElementById('bankAccNameInput').value = bCfg.accName;
-      updateLiveOutboundQr(0);
+      applyConfigToInputs();
 
       // Check existing login session
       const sessionUserStr = localStorage.getItem('qnc_current_user') || sessionStorage.getItem('qnc_current_user');
@@ -1021,6 +1023,15 @@ def lay_du_lieu_kho():
             usersList = data.users;
             localStorage.setItem('qnc_warehouse_users_v1', JSON.stringify(usersList));
           }
+          if (data.config && typeof data.config === 'object') {
+            if (data.config.bankCode) localStorage.setItem('qnc_bank_code', data.config.bankCode);
+            if (data.config.accNo) localStorage.setItem('qnc_bank_accno', data.config.accNo);
+            if (data.config.accName) localStorage.setItem('qnc_bank_accname', data.config.accName);
+            if (data.config.tgBotToken !== undefined) localStorage.setItem('qnc_tg_token', data.config.tgBotToken);
+            if (data.config.tgChatId !== undefined) localStorage.setItem('qnc_tg_chatid', data.config.tgChatId);
+            if (data.config.tgAutoNotify !== undefined) localStorage.setItem('qnc_tg_autonotify', data.config.tgAutoNotify);
+            applyConfigToInputs();
+          }
           saveLocalState();
           updateVoucherCodes();
           refreshAll();
@@ -1052,7 +1063,8 @@ def lay_du_lieu_kho():
       showToast('⏳ Đang đẩy dữ liệu kho & tài khoản lên Google Sheets...');
       await pushToCloud(null);
       await syncUsersToCloud();
-      showToast('✅ Đã kết nối & đồng bộ xong với Google Sheets!');
+      await syncConfigToCloud();
+      showToast('✅ Đã kết nối & đồng bộ xong kho, tài khoản & cấu hình lên Google Sheets!');
     }
 
     function refreshAll() {
@@ -1525,24 +1537,72 @@ def lay_du_lieu_kho():
       document.getElementById('outboundVoucherCode').textContent = `PX-${dStr}-${String(count).padStart(2, '0')}`;
     }
 
-    // VIETQR PAYMENT FUNCTIONS
+    // APP CONFIG SYNC (BANK + TELEGRAM)
     function getBankConfig() {
       return {
-        bankCode: localStorage.getItem('qnc_bank_code') || 'ICB',
-        accNo: localStorage.getItem('qnc_bank_accno') || '110002954797',
-        accName: localStorage.getItem('qnc_bank_accname') || 'CONG TY TIN HOC QNC'
+        bankCode: localStorage.getItem('qnc_bank_code') || DEFAULT_APP_CONFIG.bankCode || 'ICB',
+        accNo: localStorage.getItem('qnc_bank_accno') || DEFAULT_APP_CONFIG.accNo || '110002954797',
+        accName: localStorage.getItem('qnc_bank_accname') || DEFAULT_APP_CONFIG.accName || 'CONG TY TNHH MTV CONG NGHE QNC'
       };
     }
 
-    function saveBankConfig() {
+    function getTelegramConfig() {
+      return {
+        token: (localStorage.getItem('qnc_tg_token') || DEFAULT_APP_CONFIG.tgBotToken || '').trim(),
+        chatId: (localStorage.getItem('qnc_tg_chatid') || DEFAULT_APP_CONFIG.tgChatId || '').trim(),
+        autoNotify: (localStorage.getItem('qnc_tg_autonotify') || DEFAULT_APP_CONFIG.tgAutoNotify || 'false') === 'true'
+      };
+    }
+
+    function applyConfigToInputs() {
+      const bCfg = getBankConfig();
+      if (document.getElementById('bankCodeInput')) document.getElementById('bankCodeInput').value = bCfg.bankCode;
+      if (document.getElementById('bankAccNoInput')) document.getElementById('bankAccNoInput').value = bCfg.accNo;
+      if (document.getElementById('bankAccNameInput')) document.getElementById('bankAccNameInput').value = bCfg.accName;
+
+      const tCfg = getTelegramConfig();
+      if (document.getElementById('tgBotToken')) document.getElementById('tgBotToken').value = tCfg.token;
+      if (document.getElementById('tgChatId')) document.getElementById('tgChatId').value = tCfg.chatId;
+      if (document.getElementById('tgAutoNotify')) document.getElementById('tgAutoNotify').checked = tCfg.autoNotify;
+
+      updateLiveOutboundQr(getCurrentOutboundTotal());
+    }
+
+    async function syncConfigToCloud() {
+      const gasUrl = getActiveGasUrl();
+      if (!gasUrl) return;
+      const bCfg = getBankConfig();
+      const tCfg = getTelegramConfig();
+      try {
+        await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'syncConfig',
+            config: {
+              bankCode: bCfg.bankCode,
+              accNo: bCfg.accNo,
+              accName: bCfg.accName,
+              tgBotToken: tCfg.token,
+              tgChatId: tCfg.chatId,
+              tgAutoNotify: tCfg.autoNotify ? 'true' : 'false'
+            }
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function saveBankConfig() {
       const code = document.getElementById('bankCodeInput').value.trim() || 'ICB';
       const no = document.getElementById('bankAccNoInput').value.trim() || '110002954797';
-      const name = document.getElementById('bankAccNameInput').value.trim().toUpperCase() || 'CONG TY TIN HOC QNC';
+      const name = document.getElementById('bankAccNameInput').value.trim().toUpperCase() || 'CONG TY TNHH MTV CONG NGHE QNC';
       localStorage.setItem('qnc_bank_code', code);
       localStorage.setItem('qnc_bank_accno', no);
       localStorage.setItem('qnc_bank_accname', name);
       updateLiveOutboundQr(getCurrentOutboundTotal());
-      showToast('💾 Đã lưu thông tin tài khoản VietQR!');
+      showToast('⏳ Đang lưu & đồng bộ thông tin ngân hàng lên Cloud...');
+      await syncConfigToCloud();
+      showToast('💾 Đã lưu & đồng bộ tài khoản VietQR lên Google Sheets!');
     }
 
     function buildVietQrUrl(amount, addInfo) {
@@ -1823,16 +1883,19 @@ def lay_du_lieu_kho():
       reader.readAsArrayBuffer(file);
     }
 
-    function saveTelegramConfig() {
+    async function saveTelegramConfig() {
       localStorage.setItem('qnc_tg_token', document.getElementById('tgBotToken').value.trim());
       localStorage.setItem('qnc_tg_chatid', document.getElementById('tgChatId').value.trim());
       localStorage.setItem('qnc_tg_autonotify', document.getElementById('tgAutoNotify').checked ? 'true' : 'false');
-      showToast('💾 Đã lưu cấu hình Telegram');
+      showToast('⏳ Đang lưu & đồng bộ cấu hình Telegram lên Cloud...');
+      await syncConfigToCloud();
+      showToast('💾 Đã lưu & đồng bộ cấu hình Telegram lên Google Sheets!');
     }
 
     async function sendTelegramMessage(txRecord) {
-      const token = (localStorage.getItem('qnc_tg_token') || '').trim();
-      const chatId = (localStorage.getItem('qnc_tg_chatid') || '').trim();
+      const tCfg = getTelegramConfig();
+      const token = tCfg.token;
+      const chatId = tCfg.chatId;
       if (!token || !chatId) return;
 
       const lines = txRecord.items.map(i => `• [${i.MaSP}] ${i.TenSP}: <b>${i.qty} ${i.DonVi}</b>`).join('\n');
@@ -1896,15 +1959,42 @@ def lay_du_lieu_kho():
         return;
       }
       localStorage.setItem('qnc_gas_url', url);
+
+      // Lưu luôn cấu hình Ngân hàng & Telegram hiện tại trên form
+      const code = document.getElementById('bankCodeInput').value.trim() || 'ICB';
+      const no = document.getElementById('bankAccNoInput').value.trim() || '110002954797';
+      const name = document.getElementById('bankAccNameInput').value.trim().toUpperCase() || 'CONG TY TNHH MTV CONG NGHE QNC';
+      const tgToken = document.getElementById('tgBotToken').value.trim();
+      const tgChat = document.getElementById('tgChatId').value.trim();
+      const tgAuto = document.getElementById('tgAutoNotify').checked ? 'true' : 'false';
+
+      localStorage.setItem('qnc_bank_code', code);
+      localStorage.setItem('qnc_bank_accno', no);
+      localStorage.setItem('qnc_bank_accname', name);
+      localStorage.setItem('qnc_tg_token', tgToken);
+      localStorage.setItem('qnc_tg_chatid', tgChat);
+      localStorage.setItem('qnc_tg_autonotify', tgAuto);
+
+      const bakedConfigObj = {
+        bankCode: code,
+        accNo: no,
+        accName: name,
+        tgBotToken: tgToken,
+        tgChatId: tgChat,
+        tgAutoNotify: tgAuto
+      };
+
       let currentDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       currentDoc = currentDoc.replace(/const DEFAULT_GAS_URL = "[^"]*";/, `const DEFAULT_GAS_URL = "${url}";`);
+      currentDoc = currentDoc.replace(/const DEFAULT_APP_CONFIG = \{[\s\S]*?\};/, `const DEFAULT_APP_CONFIG = ${JSON.stringify(bakedConfigObj, null, 2)};`);
+
       const blob = new Blob([currentDoc], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'QNC_Warehouse_Configured.html';
       a.click();
       URL.revokeObjectURL(a.href);
-      showToast('📌 Đã tải file QNC_Warehouse_Configured.html gắn cứng link Cloud!');
+      showToast('📌 Đã tải file gắn cứng Link Cloud + Ngân hàng + Telegram!');
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
