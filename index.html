@@ -22,6 +22,18 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(18deg); }
+      30% { transform: rotate(-16deg); }
+      45% { transform: rotate(12deg); }
+      60% { transform: rotate(-10deg); }
+      75% { transform: rotate(6deg); }
+    }
+    .bell-ringing {
+      display: inline-block;
+      animation: bellRing 0.8s ease-in-out 2;
+    }
     @page {
       size: A5 portrait;
       margin: 8mm;
@@ -131,6 +143,36 @@
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Bell Notification Widget -->
+          <div class="relative" id="notifWrapper">
+            <button onclick="toggleNotifDropdown(event)" id="btnNotifBell" class="relative bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-2 rounded-lg text-sm font-semibold flex items-center justify-center border border-slate-700 shadow transition" title="Thông báo biến động mặt hàng">
+              <span id="bellIconSpan" class="text-base leading-none">🔔</span>
+              <span id="notifBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow ring-2 ring-slate-900">0</span>
+            </button>
+            <!-- Dropdown Panel -->
+            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200 z-50 overflow-hidden">
+              <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span>🔔</span>
+                  <span class="font-bold text-xs sm:text-sm">Biến Động Mặt Hàng</span>
+                  <span id="notifUnreadText" class="text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/40 px-1.5 py-0.5 rounded-full">0 mới</span>
+                </div>
+                <div class="flex items-center gap-2 text-[11px]">
+                  <button onclick="markAllNotifsRead()" class="text-sky-300 hover:text-white font-medium">Đã đọc</button>
+                  <span class="text-slate-600">|</span>
+                  <button onclick="clearAllNotifs()" class="text-slate-400 hover:text-rose-300 font-medium">Xóa</button>
+                </div>
+              </div>
+              <div id="notifListBody" class="max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs">
+                <div class="p-6 text-center text-slate-400">Chưa có biến động mặt hàng nào</div>
+              </div>
+              <div class="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                <span>🔄 Tự kiểm tra biến động mỗi 30 giây</span>
+                <button onclick="pullFromCloud(true)" class="text-blue-600 font-semibold hover:underline">Kiểm tra ngay</button>
+              </div>
+            </div>
+          </div>
+
           <button onclick="pullFromCloud(true)" id="btnPullCloud" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1 shadow transition" title="Tải dữ liệu mới nhất từ Google Sheets">
             <span>🔄</span><span class="hidden sm:inline">Làm mới</span>
           </button>
@@ -412,6 +454,9 @@
 
             <div class="flex flex-wrap justify-end gap-2 pt-2">
               <button onclick="clearOutboundCart()" class="px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">Hủy đơn</button>
+              <button onclick="openOutboundPrintPreview()" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-sm font-bold shadow transition">
+                👁️ Print Preview (Xem Trước A5)
+              </button>
               <button onclick="submitOutboundVoucher(true)" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold shadow">
                 🖨️ Xuất Kho & In Phiếu QNC
               </button>
@@ -707,6 +752,43 @@ def lay_du_lieu_kho():
     </div>
   </div>
 
+  <!-- MODAL: PRINT PREVIEW (XEM TRƯỚC PHIẾU IN KHỔ A5) -->
+  <div id="printPreviewModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-2 sm:p-4 no-print">
+    <div class="bg-slate-100 rounded-2xl max-w-2xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span>👁️</span>
+          <div>
+            <h3 class="font-bold text-sm sm:text-base leading-tight">Print Preview — Xem Trước Phiếu In (Khổ A5)</h3>
+            <p id="previewModeNote" class="text-[11px] text-amber-300">Bản xem trước nháp • Chưa trừ tồn kho</p>
+          </div>
+        </div>
+        <button onclick="closePrintPreview()" class="text-slate-300 hover:text-white text-2xl font-bold leading-none px-1">&times;</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 sm:p-6 flex justify-center bg-slate-200/80">
+        <div id="printPreviewPaper" class="bg-white shadow-xl border border-slate-300 w-full max-w-[148mm] min-h-[180mm] p-4 sm:p-[8mm] text-black">
+          <div id="printPreviewContent"></div>
+        </div>
+      </div>
+
+      <div class="px-4 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-end gap-2 shrink-0">
+        <button onclick="closePrintPreview()" class="px-4 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Đóng / Sửa lại
+        </button>
+        <button id="btnPreviewPrintDraft" onclick="printCurrentPreviewOnly()" class="px-4 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-xs sm:text-sm font-semibold shadow">
+          🖨️ In Nháp (Chưa trừ kho)
+        </button>
+        <button id="btnPreviewConfirmAndPrint" onclick="confirmOutboundAndPrintFromPreview()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs sm:text-sm font-bold shadow">
+          ✅ Xác Nhận Xuất Kho & In Ngay
+        </button>
+        <button id="btnPreviewPrintHistory" onclick="printCurrentPreviewOnly()" class="hidden px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs sm:text-sm font-bold shadow">
+          🖨️ In Phiếu A5 Ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- HIDDEN PRINT AREA -->
   <div id="printArea" class="hidden"></div>
 
@@ -749,6 +831,179 @@ def lay_du_lieu_kho():
     let inboundCart = [];
     let outboundCart = [];
     let onlyLowStock = false;
+
+    // =========================================================================
+    // HỆ THỐNG THÔNG BÁO QUẢ CHUÔNG BIẾN ĐỘNG MẶT HÀNG
+    // =========================================================================
+    let notifications = [];
+    let unreadNotifCount = 0;
+    let autoPollTimer = null;
+
+    function playBellChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function addInventoryNotification(type, title, detail) {
+      const item = {
+        id: Date.now() + Math.random(),
+        type: type,
+        title: title,
+        detail: detail,
+        time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        read: false
+      };
+      notifications.unshift(item);
+      if (notifications.length > 50) notifications.pop();
+      unreadNotifCount++;
+      renderNotifications();
+      triggerBellAnimation();
+      playBellChime();
+    }
+
+    function triggerBellAnimation() {
+      const icon = document.getElementById('bellIconSpan');
+      if (!icon) return;
+      icon.classList.remove('bell-ringing');
+      void icon.offsetWidth;
+      icon.classList.add('bell-ringing');
+    }
+
+    function renderNotifications() {
+      const badge = document.getElementById('notifBadge');
+      const unreadText = document.getElementById('notifUnreadText');
+      const body = document.getElementById('notifListBody');
+      if (!badge || !body) return;
+
+      if (unreadNotifCount > 0) {
+        badge.textContent = unreadNotifCount > 99 ? '99+' : unreadNotifCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      if (unreadText) unreadText.textContent = `${unreadNotifCount} mới`;
+
+      if (notifications.length === 0) {
+        body.innerHTML = '<div class="p-6 text-center text-slate-400">Chưa có biến động mặt hàng nào</div>';
+        return;
+      }
+
+      body.innerHTML = '';
+      notifications.forEach((n) => {
+        let icon = '🔔';
+        let colorBg = 'bg-slate-100 text-slate-700';
+        if (n.type === 'in') { icon = '📥'; colorBg = 'bg-emerald-100 text-emerald-700'; }
+        else if (n.type === 'out') { icon = '📤'; colorBg = 'bg-indigo-100 text-indigo-700'; }
+        else if (n.type === 'add') { icon = '🆕'; colorBg = 'bg-blue-100 text-blue-700'; }
+        else if (n.type === 'edit') { icon = '✏️'; colorBg = 'bg-amber-100 text-amber-700'; }
+        else if (n.type === 'sync') { icon = '☁️'; colorBg = 'bg-sky-100 text-sky-700'; }
+
+        const div = document.createElement('div');
+        div.className = `p-3 flex items-start gap-2.5 transition ${n.read ? 'bg-white' : 'bg-blue-50/60'}`;
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-full ${colorBg} flex items-center justify-center text-sm shrink-0">${icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-800 truncate">${n.title}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">${n.time}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5 leading-snug">${n.detail}</div>
+          </div>
+          ${!n.read ? '<span class="w-2 h-2 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>' : ''}
+        `;
+        body.appendChild(div);
+      });
+    }
+
+    function toggleNotifDropdown(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById('notifDropdown');
+      if (!dd) return;
+      const willOpen = dd.classList.contains('hidden');
+      dd.classList.toggle('hidden');
+      if (willOpen && unreadNotifCount > 0) {
+        markAllNotifsRead();
+      }
+    }
+
+    function markAllNotifsRead() {
+      notifications.forEach(n => n.read = true);
+      unreadNotifCount = 0;
+      renderNotifications();
+    }
+
+    function clearAllNotifs() {
+      notifications = [];
+      unreadNotifCount = 0;
+      renderNotifications();
+    }
+
+    document.addEventListener('click', function(e) {
+      const wrap = document.getElementById('notifWrapper');
+      const dd = document.getElementById('notifDropdown');
+      if (wrap && dd && !dd.classList.contains('hidden') && !wrap.contains(e.target)) {
+        dd.classList.add('hidden');
+      }
+    });
+
+    function detectInventoryChanges(oldInv, newInv) {
+      if (!Array.isArray(oldInv) || oldInv.length === 0 || !Array.isArray(newInv)) return;
+      const oldMap = new Map();
+      oldInv.forEach(it => oldMap.set(`${it.MaSP}||${it.TenSP}`, it));
+
+      const changes = [];
+      newInv.forEach(it => {
+        const key = `${it.MaSP}||${it.TenSP}`;
+        const prev = oldMap.get(key);
+        if (!prev) {
+          changes.push({ type: 'add', title: `Thêm mã mới [${it.MaSP}]`, detail: `${it.TenSP} (Tồn: ${it.TonKho} ${it.DonVi})` });
+        } else if (Number(prev.TonKho) !== Number(it.TonKho)) {
+          const diff = Number(it.TonKho) - Number(prev.TonKho);
+          const sign = diff > 0 ? `+${diff}` : `${diff}`;
+          changes.push({
+            type: diff > 0 ? 'in' : 'out',
+            title: `Biến động tồn [${it.MaSP}] (${sign})`,
+            detail: `${it.TenSP}: Tồn ${prev.TonKho} → ${it.TonKho} ${it.DonVi}`
+          });
+        } else if (Number(prev.GiaBan) !== Number(it.GiaBan)) {
+          changes.push({
+            type: 'edit',
+            title: `Đổi giá [${it.MaSP}]`,
+            detail: `${it.TenSP}: ${formatVND(prev.GiaBan)} → ${formatVND(it.GiaBan)}`
+          });
+        }
+      });
+
+      if (changes.length > 0 && changes.length <= 5) {
+        changes.forEach(ch => addInventoryNotification(ch.type, ch.title, ch.detail));
+      } else if (changes.length > 5) {
+        addInventoryNotification('sync', `Cập nhật ${changes.length} mặt hàng từ Cloud`, 'Dữ liệu kho vừa được đồng bộ từ thiết bị khác.');
+      }
+    }
+
+    function startAutoPollCloud() {
+      if (autoPollTimer) clearInterval(autoPollTimer);
+      autoPollTimer = setInterval(() => {
+        if (currentUser && getActiveGasUrl()) {
+          pullFromCloud(false, true);
+        }
+      }, 30000);
+    }
+
 
     function initApp() {
       document.getElementById('gasCodeBlock').textContent = GAS_SOURCE_TEXT;
@@ -824,6 +1079,8 @@ def lay_du_lieu_kho():
       localStorage.removeItem('qnc_current_user');
       sessionStorage.removeItem('qnc_current_user');
       currentUser = null;
+      if (autoPollTimer) { clearInterval(autoPollTimer); autoPollTimer = null; }
+      clearAllNotifs();
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginOverlay').classList.remove('hidden');
       document.getElementById('loginPassword').value = '';
@@ -846,6 +1103,7 @@ def lay_du_lieu_kho():
       applyRolePermissions();
       updateVoucherCodes();
       refreshAll();
+      startAutoPollCloud();
     }
 
     function applyRolePermissions() {
@@ -994,7 +1252,7 @@ def lay_du_lieu_kho():
       }
     }
 
-    async function pullFromCloud(notifyUser = true) {
+    async function pullFromCloud(notifyUser = true, isAutoPoll = false) {
       const gasUrl = getActiveGasUrl();
       if (!gasUrl) {
         if (notifyUser) {
@@ -1010,6 +1268,9 @@ def lay_du_lieu_kho():
         const data = await res.json();
         if (data.status === 'ok') {
           if (Array.isArray(data.inventory) && data.inventory.length > 0) {
+            if (isAutoPoll || notifyUser) {
+              detectInventoryChanges(inventory, data.inventory);
+            }
             inventory = data.inventory;
           }
           if (Array.isArray(data.transactions)) {
@@ -1306,12 +1567,15 @@ def lay_du_lieu_kho():
 
       const obj = { MaSP: ma, TenSP: ten, TonKho: ton, GiaBan: gia, DonVi: dv, GhiChu: gc };
       if (idx >= 0) {
+        const oldItem = inventory[idx];
         inventory[idx] = obj;
         showToast('✅ Đã cập nhật thông tin sản phẩm');
+        addInventoryNotification('edit', `Cập nhật [${obj.MaSP}]`, `${obj.TenSP} • Tồn: ${oldItem.TonKho} → ${obj.TonKho} ${obj.DonVi} • Giá: ${formatVND(obj.GiaBan)}`);
       } else {
         inventory.push(obj);
         inventory.sort((a, b) => a.MaSP.localeCompare(b.MaSP));
         showToast('✅ Đã thêm mã sản phẩm mới vào kho');
+        addInventoryNotification('add', `Thêm mã mới [${obj.MaSP}]`, `${obj.TenSP} • Tồn: ${obj.TonKho} ${obj.DonVi} • Giá: ${formatVND(obj.GiaBan)}`);
       }
 
       saveLocalState();
@@ -1407,6 +1671,8 @@ def lay_du_lieu_kho():
       updateVoucherCodes();
       refreshAll();
       showToast(`✅ Đã hoàn tất phiếu nhập ${code} & cộng tồn kho!`);
+      const inSummary = txRecord.items.map(x => `[${x.MaSP}] +${x.qty}`).join(', ');
+      addInventoryNotification('in', `Nhập kho ${code}`, `${inSummary} • NCC: ${supplier}`);
 
       await pushToCloud(txRecord);
       if (document.getElementById('tgAutoNotify').checked) {
@@ -1514,6 +1780,8 @@ def lay_du_lieu_kho():
       updateVoucherCodes();
       refreshAll();
       showToast(`✅ Đã xuất kho phiếu ${code} & trừ tồn kho!`);
+      const outSummary = txRecord.items.map(x => `[${x.MaSP}] -${x.qty}`).join(', ');
+      addInventoryNotification('out', `Xuất kho ${code} (${formatVND(totalAmount)})`, `${outSummary} • Khách/KTV: ${customer}`);
 
       if (shouldPrint) {
         printVoucher(txRecord);
@@ -1679,6 +1947,7 @@ def lay_du_lieu_kho():
           <td class="p-3 text-right font-bold text-xs">${formatVND(tx.total)}</td>
           <td class="p-3 text-center whitespace-nowrap space-x-1">
             ${!isIn ? `<button onclick='openQrByHistoryIndex(${idx})' class="px-2 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded text-xs font-semibold" title="Hiện mã QR thanh toán">📱 QR</button>` : ''}
+            <button onclick='openHistoryPrintPreview(${idx})' class="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded text-xs font-semibold" title="Xem trước phiếu A5">👁️ Xem</button>
             <button onclick='printVoucherByIndex(${idx})' class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded text-xs font-semibold">🖨️ In</button>
           </td>
         `;
@@ -1686,12 +1955,10 @@ def lay_du_lieu_kho():
       });
     }
 
-    function printVoucherByIndex(idx) {
-      printVoucher(transactions[idx]);
-    }
+    let currentPreviewTx = null;
+    let isCurrentPreviewDraft = false;
 
-    function printVoucher(tx) {
-      const printArea = document.getElementById('printArea');
+    function buildVoucherHtml(tx) {
       const cfg = getBankConfig();
       const rowsHtml = tx.items.map((item, i) => `
         <tr>
@@ -1704,7 +1971,7 @@ def lay_du_lieu_kho():
         </tr>
       `).join('');
 
-      printArea.innerHTML = `
+      return `
         <div style="width:100%; font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.3; color: #000;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom: 1.5px solid #000; padding-bottom: 5px; margin-bottom: 8px;">
             <div style="width:62%;">
@@ -1753,7 +2020,7 @@ def lay_du_lieu_kho():
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-top:10px; font-size:10pt;">
             ${tx.type === 'XUẤT KHO' && Number(tx.total) > 0 ? `
             <div style="width:34%; text-align:center; border:1px dashed #666; padding:4px; border-radius:4px;">
-              <img src="${buildVietQrUrl(tx.total, 'TT ' + tx.id)}" style="width:92px; height:92px; margin:0 auto; display:block;" />
+              <img class="voucher-qr-img" src="${buildVietQrUrl(tx.total, 'TT ' + tx.id)}" style="width:92px; height:92px; margin:0 auto; display:block;" />
               <div style="font-size:8.5pt; font-weight:bold; margin-top:2px;">Quét QR thanh toán</div>
               <div style="font-size:8pt;">STK: ${cfg.accNo}</div>
             </div>` : '<div style="width:10%;"></div>'}
@@ -1768,11 +2035,105 @@ def lay_du_lieu_kho():
           </div>
         </div>
       `;
+    }
+
+    function openOutboundPrintPreview() {
+      if (outboundCart.length === 0) {
+        alert('Vui lòng thêm ít nhất 1 sản phẩm vào phiếu xuất trước khi xem trước!');
+        return;
+      }
+      const outType = document.getElementById('outType').value;
+      const customer = document.getElementById('outCustomer').value.trim() || 'Khách lẻ';
+      const phone = document.getElementById('outPhone').value.trim();
+      const code = document.getElementById('outboundVoucherCode').textContent;
+      const totalAmount = outboundCart.reduce((sum, c) => sum + (c.qty * c.price), 0);
+
+      const draftTx = {
+        id: code,
+        time: new Date().toLocaleString('vi-VN'),
+        type: 'XUẤT KHO',
+        subType: outType,
+        partner: customer,
+        phone: phone,
+        items: JSON.parse(JSON.stringify(outboundCart)),
+        total: totalAmount,
+        createdBy: currentUser ? currentUser.fullName : ''
+      };
+      openPrintPreviewModal(draftTx, true);
+    }
+
+    function openHistoryPrintPreview(idx) {
+      const tx = transactions[idx];
+      if (!tx) return;
+      openPrintPreviewModal(tx, false);
+    }
+
+    function openPrintPreviewModal(tx, isDraft) {
+      currentPreviewTx = tx;
+      isCurrentPreviewDraft = isDraft;
+      document.getElementById('printPreviewContent').innerHTML = buildVoucherHtml(tx);
+
+      const noteEl = document.getElementById('previewModeNote');
+      const btnDraft = document.getElementById('btnPreviewPrintDraft');
+      const btnConfirm = document.getElementById('btnPreviewConfirmAndPrint');
+      const btnHist = document.getElementById('btnPreviewPrintHistory');
+
+      if (isDraft) {
+        noteEl.textContent = `Bản xem trước phiếu ${tx.id} • Chưa lưu & chưa trừ tồn kho`;
+        btnDraft.classList.remove('hidden');
+        btnConfirm.classList.remove('hidden');
+        btnHist.classList.add('hidden');
+      } else {
+        noteEl.textContent = `Phiếu đã lưu: ${tx.id} • Khổ giấy A5`;
+        btnDraft.classList.add('hidden');
+        btnConfirm.classList.add('hidden');
+        btnHist.classList.remove('hidden');
+      }
+
+      document.getElementById('printPreviewModal').classList.remove('hidden');
+    }
+
+    function closePrintPreview() {
+      document.getElementById('printPreviewModal').classList.add('hidden');
+    }
+
+    function printCurrentPreviewOnly() {
+      if (!currentPreviewTx) return;
+      const txToPrint = currentPreviewTx;
+      closePrintPreview();
+      printVoucher(txToPrint);
+    }
+
+    async function confirmOutboundAndPrintFromPreview() {
+      closePrintPreview();
+      await submitOutboundVoucher(true);
+    }
+
+    function printVoucherByIndex(idx) {
+      printVoucher(transactions[idx]);
+    }
+
+    function printVoucher(tx) {
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = buildVoucherHtml(tx);
       printArea.classList.remove('hidden');
-      setTimeout(() => {
+
+      let printed = false;
+      const triggerPrint = () => {
+        if (printed) return;
+        printed = true;
         window.print();
         printArea.classList.add('hidden');
-      }, 250);
+      };
+
+      const qrImg = printArea.querySelector('.voucher-qr-img');
+      if (qrImg && !qrImg.complete) {
+        qrImg.onload = () => setTimeout(triggerPrint, 120);
+        qrImg.onerror = () => setTimeout(triggerPrint, 120);
+        setTimeout(triggerPrint, 1800);
+      } else {
+        setTimeout(triggerPrint, 200);
+      }
     }
 
     function buildBotWorkbook() {
@@ -1870,6 +2231,7 @@ def lay_du_lieu_kho():
           saveLocalState();
           refreshAll();
           showToast(`📂 Đã nạp ${parsed.length} mặt hàng & đang đồng bộ Cloud...`);
+          addInventoryNotification('sync', `Nạp Excel (${parsed.length} mặt hàng)`, 'Đã cập nhật lại danh mục kho từ file Excel.');
           await pushToCloud(null);
         } else {
           alert('Không tìm thấy cột MaSP / TenSP hợp lệ trong file Excel.');
